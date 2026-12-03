@@ -1,0 +1,18 @@
+{
+  "name": "PasarKita - Marketplace Lokal",
+  "short_name": "PasarKita",
+  "description": "Marketplace lokal PasarKita",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#087f50",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
