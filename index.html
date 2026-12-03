@@ -1,1 +1,70 @@
 
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PasarKita</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7f5;color:#222}
+header{background:#07834f;color:white;padding:20px}
+header h1{margin:0 0 12px}
+input{width:100%;padding:14px;border:0;border-radius:10px}
+main{padding:15px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:12px;border-radius:12px}
+.pic{background:#e4f4eb;padding:25px;text-align:center;font-size:45px;border-radius:10px}
+.price{color:#07834f;font-weight:bold}
+button{background:#07834f;color:white;border:0;padding:11px;border-radius:8px;width:100%}
+.cart{background:white;padding:15px;margin-top:20px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ PasarKita</h1>
+<p>Belanja Mudah, Murah, dan Terpercaya!</p>
+<input id="cari" placeholder="Cari produk..." oninput="cariProduk()">
+</header>
+<main>
+<h2>⭐ Produk Terbaru</h2>
+<div class="products" id="produk"></div>
+<div class="cart">
+<h2>🛒 Keranjang</h2>
+<div id="keranjang">Belum ada produk.</div>
+<h3 id="total">Total: Rp0</h3>
+</div>
+</main>
+<script>
+const barang=[
+{nama:"Baju Kaos",harga:50000,icon:"👕"},
+{nama:"Sepatu",harga:120000,icon:"👟"},
+{nama:"Tas Ransel",harga:85000,icon:"🎒"},
+{nama:"Jam Tangan",harga:75000,icon:"⌚"},
+{nama:"Headphone",harga:95000,icon:"🎧"},
+{nama:"Topi",harga:30000,icon:"🧢"}
+];
+let isi=[];
+function tampil(data){
+document.getElementById("produk").innerHTML=data.map((p,i)=>`
+<div class="card">
+<div class="pic">${p.icon}</div>
+<h3>${p.nama}</h3>
+<p class="price">Rp${p.harga.toLocaleString("id-ID")}</p>
+<button onclick="tambah('${p.nama}')">+ Keranjang</button>
+</div>`).join("");
+}
+function tambah(nama){
+isi.push(barang.find(p=>p.nama===nama));
+document.getElementById("keranjang").innerHTML=isi.map(p=>p.nama+" - Rp"+p.harga.toLocaleString("id-ID")).join("<br>");
+document.getElementById("total").innerText="Total: Rp"+isi.reduce((a,p)=>a+p.harga,0).toLocaleString("id-ID");
+}
+function cariProduk(){
+let q=document.getElementById("cari").value.toLowerCase();
+tampil(barang.filter(p=>p.nama.toLowerCase().includes(q)));
+}
+tampil(barang);
+</script>
+</body>
+</html>
