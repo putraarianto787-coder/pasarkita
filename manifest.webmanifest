@@ -2,7 +2,7 @@
   "name": "PasarKita - Marketplace Lokal",
   "short_name": "PasarKita",
   "description": "Marketplace lokal PasarKita",
-  "start_url": "./",
+  "start_url": "./pwa.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f8f5",
