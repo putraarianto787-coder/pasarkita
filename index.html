@@ -4,67 +4,321 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PasarKita</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasarKita Marketplace</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f4f7f5;color:#222}
-header{background:#07834f;color:white;padding:20px}
-header h1{margin:0 0 12px}
-input{width:100%;padding:14px;border:0;border-radius:10px}
-main{padding:15px}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:12px;border-radius:12px}
-.pic{background:#e4f4eb;padding:25px;text-align:center;font-size:45px;border-radius:10px}
-.price{color:#07834f;font-weight:bold}
-button{background:#07834f;color:white;border:0;padding:11px;border-radius:8px;width:100%}
-.cart{background:white;padding:15px;margin-top:20px;border-radius:12px}
+body{margin:0;font-family:Arial;background:#f2f7f3;color:#183326}
+header{background:#087f50;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px;background:#087f50;color:white}
+input,select,textarea{padding:12px;border:1px solid #ccc;border-radius:8px;width:100%;margin:6px 0}
+nav{display:flex;gap:7px;overflow:auto;padding:12px;background:white}
+nav button{white-space:nowrap}
+main{padding:15px;max-width:1000px;margin:auto}
+.hero{background:linear-gradient(120deg,#087f50,#18b978);color:white;padding:25px;border-radius:15px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.box{background:white;padding:13px;border-radius:12px;margin:10px 0}
+.pic{background:#e4f5e9;text-align:center;padding:25px;font-size:45px;border-radius:10px}
+.price{color:#087f50;font-weight:bold}
+.actions{display:flex;gap:6px;margin-top:8px}
+.actions button{flex:1}
+.hidden{display:none}
+.line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ddd}
+.total{font-size:19px;font-weight:bold}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🛍️ PasarKita</h1>
-<p>Belanja Mudah, Murah, dan Terpercaya!</p>
-<input id="cari" placeholder="Cari produk..." oninput="cariProduk()">
+<h2>🛍️ PasarKita</h2>
+<button onclick="page('cart')">🛒 <span id="count">0</span></button>
 </header>
+
+<nav>
+<button onclick="page('home')">Beranda</button>
+<button onclick="page('cart')">Keranjang</button>
+<button onclick="page('orders')">Pesanan</button>
+<button onclick="page('seller')">Penjual</button>
+<button onclick="page('favorites')">Favorit</button>
+</nav>
+
 <main>
-<h2>⭐ Produk Terbaru</h2>
-<div class="products" id="produk"></div>
-<div class="cart">
-<h2>🛒 Keranjang</h2>
-<div id="keranjang">Belum ada produk.</div>
-<h3 id="total">Total: Rp0</h3>
+
+<section id="home">
+<div class="hero">
+<h1>Selamat datang di PasarKita!</h1>
+<p>Belanja mudah, aman, dan praktis.</p>
 </div>
+<h3>Cari Produk</h3>
+<input id="search" placeholder="Cari produk..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="">Semua kategori</option>
+<option>Fashion</option>
+<option>Elektronik</option>
+<option>Makanan</option>
+<option>Rumah</option>
+</select>
+<div class="products" id="products"></div>
+</section>
+
+<section id="cart" class="hidden">
+<h2>Keranjang Belanja</h2>
+<div class="box" id="cartList"></div>
+<div class="box">
+<div class="total" id="subtotal"></div>
+<button style="width:100%" onclick="checkout()">CHECKOUT</button>
+</div>
+</section>
+
+<section id="checkoutPage" class="hidden">
+<h2>Checkout Pesanan</h2>
+<div class="box">
+<form id="orderForm" onsubmit="buy(event)">
+<label>Nama pembeli</label>
+<input id="buyer" required>
+<label>Nomor telepon</label>
+<input id="phone" type="tel" required>
+<label>Alamat lengkap</label>
+<textarea id="address" required></textarea>
+<label>Metode pembayaran demo</label>
+<select id="payment">
+<option>Transfer Bank (Demo)</option>
+<option>QRIS (Demo)</option>
+<option>COD (Demo)</option>
+</select>
+<div id="checkoutTotal" class="total"></div>
+<p><small>Pembayaran ini hanya simulasi, tidak memproses uang sungguhan.</small></p>
+<button type="submit" style="width:100%">BUAT PESANAN</button>
+</form>
+</div>
+</section>
+
+<section id="orders" class="hidden">
+<h2>Pesanan Saya</h2>
+<div id="orderList"></div>
+</section>
+
+<section id="seller" class="hidden">
+<h2>Dashboard Penjual</h2>
+<div class="box">
+<form onsubmit="addProduct(event)">
+<input id="newName" placeholder="Nama produk" required>
+<input id="newPrice" type="number" placeholder="Harga produk" required>
+<select id="newCategory">
+<option>Fashion</option>
+<option>Elektronik</option>
+<option>Makanan</option>
+<option>Rumah</option>
+</select>
+<input id="newIcon" placeholder="Emoji produk, contoh 👕" value="📦">
+<button type="submit">Tambah Produk</button>
+</form>
+</div>
+<div id="sellerList"></div>
+</section>
+
+<section id="favorites" class="hidden">
+<h2>Produk Favorit</h2>
+<div id="favoriteList" class="products"></div>
+</section>
+
 </main>
+
 <script>
-const barang=[
-{nama:"Baju Kaos",harga:50000,icon:"👕"},
-{nama:"Sepatu",harga:120000,icon:"👟"},
-{nama:"Tas Ransel",harga:85000,icon:"🎒"},
-{nama:"Jam Tangan",harga:75000,icon:"⌚"},
-{nama:"Headphone",harga:95000,icon:"🎧"},
-{nama:"Topi",harga:30000,icon:"🧢"}
+const seed=[
+{id:1,name:"Kaos Polos",price:50000,cat:"Fashion",icon:"👕"},
+{id:2,name:"Sepatu Sneakers",price:150000,cat:"Fashion",icon:"👟"},
+{id:3,name:"Headphone",price:85000,cat:"Elektronik",icon:"🎧"},
+{id:4,name:"Smartphone",price:1500000,cat:"Elektronik",icon:"📱"},
+{id:5,name:"Roti Coklat",price:12000,cat:"Makanan",icon:"🍞"},
+{id:6,name:"Botol Minum",price:35000,cat:"Rumah",icon:"🧴"}
 ];
-let isi=[];
-function tampil(data){
-document.getElementById("produk").innerHTML=data.map((p,i)=>`
+
+let products=JSON.parse(localStorage.getItem("products"))||seed;
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let orders=JSON.parse(localStorage.getItem("orders"))||[];
+let favorites=JSON.parse(localStorage.getItem("favorites"))||[];
+
+const money=n=>"Rp"+Number(n).toLocaleString("id-ID");
+const save=()=>{
+localStorage.setItem("products",JSON.stringify(products));
+localStorage.setItem("cart",JSON.stringify(cart));
+localStorage.setItem("orders",JSON.stringify(orders));
+localStorage.setItem("favorites",JSON.stringify(favorites));
+};
+
+function page(name){
+document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+document.getElementById(name==="checkout"?"checkoutPage":name).classList.remove("hidden");
+if(name==="cart")renderCart();
+if(name==="orders")renderOrders();
+if(name==="seller")renderSeller();
+if(name==="favorites")renderFavorites();
+window.scrollTo(0,0);
+}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let cat=document.getElementById("category").value;
+let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.cat===cat));
+document.getElementById("products").innerHTML=list.map(p=>`
 <div class="card">
 <div class="pic">${p.icon}</div>
-<h3>${p.nama}</h3>
-<p class="price">Rp${p.harga.toLocaleString("id-ID")}</p>
-<button onclick="tambah('${p.nama}')">+ Keranjang</button>
+<h3>${p.name}</h3>
+<p class="price">${money(p.price)}</p>
+<div class="actions">
+<button onclick="addCart(${p.id})">+ Keranjang</button>
+<button onclick="fav(${p.id})">♡</button>
+</div>
+</div>`).join("")||"Produk tidak ditemukan";
+}
+
+function addCart(id){
+let item=cart.find(x=>x.id===id);
+if(item)item.qty++;
+else cart.push({id,qty:1});
+save();updateCount();alert("Produk masuk keranjang");
+}
+
+function updateCount(){
+document.getElementById("count").textContent=
+cart.reduce((a,b)=>a+b.qty,0);
+}
+
+function renderCart(){
+let total=0;
+document.getElementById("cartList").innerHTML=cart.map(x=>{
+let p=products.find(y=>y.id===x.id);
+if(!p)return "";
+total+=p.price*x.qty;
+return `<div class="line">
+<span>${p.icon} ${p.name}<br>${money(p.price)} × ${x.qty}</span>
+<span>
+<button onclick="quantity(${p.id},-1)">−</button>
+<button onclick="quantity(${p.id},1)">+</button>
+<button onclick="removeItem(${p.id})">Hapus</button>
+</span></div>`;
+}).join("")||"Keranjang masih kosong";
+document.getElementById("subtotal").textContent="Subtotal: "+money(total);
+}
+
+function quantity(id,n){
+let x=cart.find(x=>x.id===id);
+if(!x)return;
+x.qty+=n;
+if(x.qty<=0)cart=cart.filter(x=>x.id!==id);
+save();updateCount();renderCart();
+}
+
+function removeItem(id){
+cart=cart.filter(x=>x.id!==id);
+save();updateCount();renderCart();
+}
+
+function checkout(){
+if(!cart.length){alert("Keranjang masih kosong");return;}
+let total=cart.reduce((s,x)=>{
+let p=products.find(y=>y.id===x.id);
+return s+(p?p.price*x.qty:0);
+},0);
+document.getElementById("checkoutTotal").textContent="Total: "+money(total);
+page("checkout");
+}
+
+function buy(e){
+e.preventDefault();
+if(!cart.length)return;
+let items=cart.map(x=>{
+let p=products.find(y=>y.id===x.id);
+return {name:p.name,price:p.price,qty:x.qty,icon:p.icon};
+});
+let total=items.reduce((s,x)=>s+x.price*x.qty,0);
+orders.unshift({
+id:"PK"+Date.now(),
+buyer:document.getElementById("buyer").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+payment:document.getElementById("payment").value,
+items,total,
+status:"Pesanan demo dibuat",
+date:new Date().toLocaleString("id-ID")
+});
+cart=[];
+save();updateCount();
+document.getElementById("orderForm").reset();
+alert("Pesanan berhasil dibuat! Ini hanya simulasi.");
+page("orders");
+}
+
+function renderOrders(){
+document.getElementById("orderList").innerHTML=orders.map(o=>`
+<div class="box">
+<h3>${o.id}</h3>
+<p>${o.buyer} · ${o.phone}</p>
+<p>${o.address}</p>
+<p>${o.items.map(x=>x.icon+" "+x.name+" × "+x.qty).join("<br>")}</p>
+<p class="price">${money(o.total)}</p>
+<p>${o.payment}</p>
+<p>${o.status}</p>
+<button onclick="deleteOrder('${o.id}')">Hapus Riwayat</button>
+</div>`).join("")||"Belum ada pesanan";
+}
+
+function deleteOrder(id){
+orders=orders.filter(x=>x.id!==id);
+save();renderOrders();
+}
+
+function fav(id){
+favorites.includes(id)?
+favorites=favorites.filter(x=>x!==id):
+favorites.push(id);
+save();alert("Favorit diperbarui");
+}
+
+function renderFavorites(){
+document.getElementById("favoriteList").innerHTML=
+products.filter(p=>favorites.includes(p.id)).map(p=>`
+<div class="card">
+<div class="pic">${p.icon}</div>
+<h3>${p.name}</h3>
+<p>${money(p.price)}</p>
+<button onclick="addCart(${p.id})">Keranjang</button>
+</div>`).join("")||"Belum ada favorit";
+}
+
+function addProduct(e){
+e.preventDefault();
+products.unshift({
+id:Date.now(),
+name:document.getElementById("newName").value,
+price:Number(document.getElementById("newPrice").value),
+cat:document.getElementById("newCategory").value,
+icon:document.getElementById("newIcon").value||"📦"
+});
+save();e.target.reset();render();renderSeller();
+alert("Produk berhasil ditambahkan");
+}
+
+function renderSeller(){
+document.getElementById("sellerList").innerHTML=
+products.map(p=>`
+<div class="box">
+${p.icon} ${p.name} - ${money(p.price)}
+<button onclick="deleteProduct(${p.id})">Hapus</button>
 </div>`).join("");
 }
-function tambah(nama){
-isi.push(barang.find(p=>p.nama===nama));
-document.getElementById("keranjang").innerHTML=isi.map(p=>p.nama+" - Rp"+p.harga.toLocaleString("id-ID")).join("<br>");
-document.getElementById("total").innerText="Total: Rp"+isi.reduce((a,p)=>a+p.harga,0).toLocaleString("id-ID");
+
+function deleteProduct(id){
+products=products.filter(p=>p.id!==id);
+cart=cart.filter(x=>x.id!==id);
+favorites=favorites.filter(x=>x!==id);
+save();renderSeller();updateCount();render();
 }
-function cariProduk(){
-let q=document.getElementById("cari").value.toLowerCase();
-tampil(barang.filter(p=>p.nama.toLowerCase().includes(q)));
-}
-tampil(barang);
+
+render();
+updateCount();
 </script>
 </body>
 </html>
