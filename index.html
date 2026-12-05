@@ -1,153 +1,41 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#087f50">
-<meta name="description" content="PasarKita — belanja produk pilihan dengan mudah.">
-<title>PasarKita — Marketplace Lokal</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b4b">
+<title>BukuKita — Marketplace Buku</title>
 <style>
-:root{--green:#087f50;--green2:#10a66a;--ink:#172b22;--muted:#718078;--bg:#f5f8f6;--line:#e6eee9;--white:#fff;--orange:#ffb547;--shadow:0 12px 35px rgba(21,61,42,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:#075c3c;color:#eafff2;text-align:center;padding:8px 14px;font-size:12px}.header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.header-inner{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:23px;white-space:nowrap}.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--green),#21bd7a);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 18px #087f5030}.search-wrap{flex:1;position:relative}.search-wrap input{width:100%;border:1px solid var(--line);background:#f7faf8;border-radius:13px;padding:13px 16px 13px 44px;outline:none}.search-wrap input:focus{border-color:#75cba4;box-shadow:0 0 0 3px #087f5014}.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}.header-actions{display:flex;gap:9px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:white;font-weight:700;transition:.18s}.btn:hover{background:#066a44;transform:translateY(-1px)}.btn-light{background:#edf7f1;color:var(--green)}.btn-light:hover{background:#dff1e6}.btn-outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn-outline:hover{background:#f5faf7}.icon-btn{position:relative;min-width:43px;height:43px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px}.count{position:absolute;right:-5px;top:-6px;background:#f18a35;color:white;border-radius:99px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center;padding:0 4px}.nav{max-width:1180px;margin:auto;padding:0 22px 12px;display:flex;gap:8px;overflow:auto}.nav button{border:0;background:transparent;color:#52635a;padding:8px 13px;border-radius:9px;white-space:nowrap;font-weight:650}.nav button.active,.nav button:hover{background:#eaf6ef;color:var(--green)}main{max-width:1180px;margin:25px auto 70px;padding:0 22px}.hero{min-height:280px;border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:25px;color:white;background:radial-gradient(circle at 85% 20%,#56d99b66,transparent 28%),linear-gradient(115deg,#075c3c,#0c9b61 70%,#27b77a);overflow:hidden;box-shadow:var(--shadow)}.hero-copy{max-width:570px}.eyebrow{display:inline-block;background:#ffffff24;border:1px solid #ffffff35;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:750;letter-spacing:.04em}.hero h1{font-size:clamp(29px,4vw,46px);line-height:1.08;margin:17px 0 12px;letter-spacing:-1.5px}.hero p{color:#e0ffed;line-height:1.7;margin:0 0 22px}.hero-art{font-size:clamp(80px,13vw,150px);filter:drop-shadow(0 14px 18px #00482d55);padding:0 30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 15px}.section-head h2{font-size:22px;margin:0;letter-spacing:-.5px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{border:1px solid var(--line);background:white;border-radius:16px;padding:16px;text-align:left;display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:750;box-shadow:0 4px 15px #173d2910}.category:hover{border-color:#9dd8b8;transform:translateY(-2px)}.category span:first-child{width:43px;height:43px;border-radius:13px;background:#edf8f1;display:grid;place-items:center;font-size:23px}.toolbar{display:flex;gap:10px;align-items:center}.toolbar select{border:1px solid var(--line);background:white;padding:10px 12px;border-radius:10px;color:var(--ink)}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:white;border:1px solid var(--line);border-radius:17px;padding:12px;box-shadow:0 5px 20px #173d2908;min-width:0;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.product-art{height:145px;border-radius:13px;background:linear-gradient(145deg,#eff8f2,#e5f3eb);display:grid;place-items:center;font-size:65px;position:relative}.product-art .tag{position:absolute;top:10px;left:10px;background:#fff;color:var(--green);font-size:10px;font-weight:800;border-radius:99px;padding:5px 8px}.fav-btn{position:absolute;right:9px;top:9px;border:0;background:#ffffffdf;border-radius:50%;width:32px;height:32px;color:#a0aaa4;font-size:17px}.fav-btn.on{color:#e45d70}.product h3{font-size:14px;margin:12px 2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-meta{font-size:11px;color:var(--muted);margin:0 2px 8px}.price{color:var(--green);font-weight:850;font-size:16px;margin:0 2px 10px}.product-bottom{display:flex;gap:7px}.product-bottom .btn{flex:1;padding:9px 8px;font-size:12px}.empty{background:#fff;border:1px dashed #cbdad0;border-radius:15px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #173d2908;margin:14px 0}.panel h2,.panel h3{margin-top:0}.rowline{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border-bottom:0}.item-info{display:flex;align-items:center;gap:12px;min-width:0}.item-emoji{width:48px;height:48px;border-radius:13px;background:#eff8f2;display:grid;place-items:center;font-size:25px;flex:none}.item-info strong{display:block}.muted{color:var(--muted);font-size:13px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border:1px solid var(--line);background:#f7faf8;border-radius:8px}.summary{max-width:420px;margin-left:auto}.total{font-size:21px;font-weight:850;color:var(--green)}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #dce7e0;border-radius:10px;background:#fbfdfb;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#7ccaa0;box-shadow:0 0 0 3px #087f5012}.field textarea{min-height:90px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{display:inline-block;background:#eaf7ef;color:var(--green);padding:6px 9px;border-radius:99px;font-size:11px;font-weight:800}.footer{background:#103d2b;color:#d6eee0;padding:35px 22px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer strong{color:#fff}.footer p{font-size:13px;color:#b8d2c2;line-height:1.7}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173d2b;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);transition:.25s;z-index:30;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
-@media(max-width:850px){.header-inner{gap:12px;padding:12px 16px}.brand{font-size:20px}.header-actions .label{display:none}.nav{padding:0 16px 10px}main{padding:0 16px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,1fr)}.hero{padding:28px}.hero-art{padding:0 5px}}
-@media(max-width:600px){.topbar{font-size:11px}.header-inner{flex-wrap:wrap}.brand{flex:1}.search-wrap{order:3;flex-basis:100%}.header-actions{gap:6px}.icon-btn{height:40px;min-width:40px}.nav{gap:3px}.nav button{font-size:12px;padding:8px 10px}main{margin-top:16px}.hero{min-height:230px;padding:23px;border-radius:19px}.hero-art{font-size:76px;padding:0}.hero h1{font-size:29px}.hero p{font-size:13px}.section-head{align-items:start;flex-direction:column}.categories{gap:9px}.category{padding:11px;font-size:13px}.category span:first-child{width:37px;height:37px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px;border-radius:14px}.product-art{height:115px;font-size:51px}.product h3{font-size:13px}.price{font-size:14px}.product-bottom .btn{font-size:11px;padding:9px 5px}.toolbar{width:100%}.toolbar select{flex:1}.panel{padding:15px}.rowline{align-items:flex-start}.form-grid{grid-template-columns:1fr}.summary{max-width:none}.footer-inner{display:block}}
-</style>
-</head>
+:root{--g:#176b4b;--p:#f5faf7;--ink:#18231e;--muted:#68756e;--line:#e5ebe7}*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--ink);font:15px system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{background:white;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:2}.nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:850;color:var(--g);margin-right:auto}.nav button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:#e7f4ed;color:var(--g)}.btn.primary{background:var(--g);color:white}.wrap{max-width:1100px;margin:22px auto;padding:0 18px 45px}.hero{background:linear-gradient(115deg,#145b41,#21865d);border-radius:22px;color:white;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.hero h1{font-size:clamp(28px,5vw,44px);margin:8px 0}.hero p{max-width:560px;color:#e0f1e7;line-height:1.6}.hero .btn{background:white}.art{font-size:85px}.search{display:flex;gap:10px;margin:20px 0}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}.chips button{border:1px solid var(--line);background:white;padding:8px 13px;border-radius:30px}.chips button.active{background:var(--g);color:white}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.book{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.cover{height:135px;display:grid;place-items:center;font-size:60px;background:linear-gradient(135deg,#e4f2e9,#f5ead7)}.body{padding:12px}.tag{font-size:11px;color:var(--g);font-weight:800}.book h3{font-size:15px;margin:5px 0}.muted{color:var(--muted);font-size:13px}.price{color:var(--g);font-size:17px;font-weight:850;margin:10px 0}.actions{display:flex;gap:7px}.actions button{flex:1;padding:9px 5px;font-size:12px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0}.hidden{display:none!important}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form label{font-size:13px;font-weight:700}.form input,.form select{display:block;margin-top:5px}.full{grid-column:1/-1}.cartrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cartrow span:nth-child(2){flex:1}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:850;margin:18px 0}.empty{text-align:center;padding:28px;color:var(--muted);grid-column:1/-1}.footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:115px}.hero{padding:22px}.art{font-size:55px}.search{flex-direction:column}.form{grid-template-columns:1fr}.full{grid-column:auto}.nav{gap:6px}.nav button{padding:8px 10px;font-size:13px}}
+</style></head>
 <body>
-<div class="topbar">🌿 Belanja produk pilihan lokal dengan mudah di PasarKita</div>
-<header class="header">
- <div class="header-inner">
-  <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-mark">🛍</span>PasarKita</a>
-  <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Cari produk yang kamu inginkan..." oninput="renderProducts()" aria-label="Cari produk"></div>
-  <div class="header-actions">
-   <button class="icon-btn" onclick="showPage('favorites')" aria-label="Favorit">♡</button>
-   <button class="icon-btn" onclick="showPage('cart')" aria-label="Keranjang">🛒<span class="count" id="count">0</span></button>
-  </div>
- </div>
- <nav class="nav" aria-label="Navigasi utama">
-  <button class="active" data-page="home" onclick="showPage('home')">Beranda</button>
-  <button data-page="orders" onclick="showPage('orders')">Pesanan</button>
-  <button data-page="seller" onclick="showPage('seller')">Pusat Penjual</button>
-  <button data-page="favorites" onclick="showPage('favorites')">Favorit</button>
- </nav>
-</header>
-<main>
-<section id="home">
- <div class="hero">
-  <div class="hero-copy"><span class="eyebrow">PASAR LOKAL, PILIHAN TERBAIK</span><h1>Temukan yang kamu suka, mulai dari sini.</h1><p>Jelajahi berbagai produk pilihan dengan pengalaman belanja yang simpel dan nyaman.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Produk →</button></div>
-  <div class="hero-art" aria-hidden="true">🛍️</div>
- </div>
- <div class="section-head"><div><h2>Belanja berdasarkan kategori</h2><p>Pilih kategori favoritmu</p></div></div>
- <div class="categories">
-  <button class="category" onclick="setCategory('Fashion')"><span>👕</span>Fashion</button>
-  <button class="category" onclick="setCategory('Elektronik')"><span>🎧</span>Elektronik</button>
-  <button class="category" onclick="setCategory('Makanan')"><span>🍞</span>Makanan</button>
-  <button class="category" onclick="setCategory('Rumah')"><span>🏡</span>Rumah</button>
-  <button class="category" onclick="setCategory('Kecantikan')"><span>🧴</span>Kecantikan</button>
-  <button class="category" onclick="setCategory('Sekolah')"><span>🎒</span>Sekolah</button>
- </div>
- <div class="section-head" id="catalog"><div><h2>Produk pilihan</h2><p>Temukan produk menarik untuk kebutuhanmu</p></div><div class="toolbar"><select id="category" onchange="renderProducts()" aria-label="Filter kategori"><option value="">Semua kategori</option><option>Fashion</option><option>Elektronik</option><option>Makanan</option><option>Rumah</option><option>Kecantikan</option><option>Sekolah</option></select><select id="sort" onchange="renderProducts()" aria-label="Urutkan produk"><option value="default">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div></div>
- <div class="products" id="products"></div>
-</section>
-<section id="cart" class="hidden"><div class="section-head"><div><h2>Keranjang belanja</h2><p>Periksa produk sebelum checkout</p></div><button class="btn btn-light" onclick="showPage('home')">← Lanjut belanja</button></div><div class="panel" id="cartList"></div><div class="panel summary"><p class="muted">Subtotal</p><div class="total" id="subtotal">Rp0</div><p class="muted">Biaya pengiriman belum termasuk (demo).</p><button class="btn" style="width:100%" onclick="checkout()">Lanjut ke Checkout →</button></div></section>
-<section id="checkoutPage" class="hidden"><div class="section-head"><div><h2>Checkout</h2><p>Lengkapi data penerima pesananmu</p></div></div><div class="panel"><form id="orderForm" onsubmit="buy(event)"><div class="form-grid"><div class="field"><label for="buyer">Nama lengkap</label><input id="buyer" required autocomplete="name"></div><div class="field"><label for="phone">Nomor telepon</label><input id="phone" type="tel" required autocomplete="tel" pattern="[0-9+() -]{8,18}" title="Masukkan nomor telepon yang valid"></div></div><div class="field"><label for="address">Alamat pengiriman</label><textarea id="address" required autocomplete="street-address"></textarea></div><div class="field"><label for="payment">Metode pembayaran (simulasi)</label><select id="payment"><option>Transfer Bank (Demo)</option><option>QRIS (Demo)</option><option>COD (Demo)</option></select></div><div class="panel"><div class="muted">Total pembayaran</div><div class="total" id="checkoutTotal"></div><p class="muted">Ini demo toko: tidak ada pembayaran atau pengiriman uang sungguhan.</p></div><button type="submit" class="btn">Buat Pesanan</button> <button type="button" class="btn btn-outline" onclick="showPage('cart')">Kembali</button></form></div></section>
-<section id="orders" class="hidden"><div class="section-head"><div><h2>Pesanan saya</h2><p>Lihat ringkasan pesanan yang pernah dibuat</p></div></div><div id="orderList"></div></section>
-<section id="seller" class="hidden"><div class="section-head"><div><h2>Pusat penjual</h2><p>Kelola produk yang tampil di katalog demo</p></div></div><div class="panel"><h3>Tambah produk baru</h3><form onsubmit="addProduct(event)"><div class="form-grid"><div class="field"><label for="newName">Nama produk</label><input id="newName" required maxlength="60" placeholder="Contoh: Tas kanvas"></div><div class="field"><label for="newPrice">Harga (Rp)</label><input id="newPrice" type="number" min="1" max="1000000000" required placeholder="Contoh: 75000"></div><div class="field"><label for="newCategory">Kategori</label><select id="newCategory"><option>Fashion</option><option>Elektronik</option><option>Makanan</option><option>Rumah</option><option>Kecantikan</option><option>Sekolah</option></select></div><div class="field"><label for="newIcon">Ikon produk (emoji)</label><input id="newIcon" maxlength="8" value="📦"></div></div><button class="btn" type="submit">＋ Tambahkan produk</button></form></div><div id="sellerList"></div></section>
-<section id="favorites" class="hidden"><div class="section-head"><div><h2>Produk favorit</h2><p>Produk yang kamu simpan</p></div></div><div class="products" id="favoriteList"></div></section>
-</main>
-<footer class="footer"><div class="footer-inner"><div><strong>🛍 PasarKita</strong><p>Marketplace lokal untuk pengalaman belanja yang mudah dan nyaman.</p></div><div><strong>Informasi</strong><p>Versi demo — data tersimpan di perangkat/browser ini.<br>Checkout belum terhubung ke pembayaran sungguhan.</p></div></div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<header class="top"><nav class="nav"><div class="brand">📚 BukuKita</div><button onclick="page('home')">Beranda</button><button onclick="page('sell')">Jual Buku</button><button onclick="page('cart')">Keranjang (<span id="count">0</span>)</button></nav></header>
+<main class="wrap">
+<section id="home"><div class="hero"><div><small>MARKETPLACE BUKU</small><h1>Buku bagus, cerita baru.</h1><p>Temukan buku favoritmu atau jual buku yang sudah selesai kamu baca. Buku baru dan bekas tersedia di BukuKita.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Buku ↓</button></div><div class="art">📚</div></div>
+<div class="search"><input class="field" id="q" placeholder="Cari judul buku atau penulis..." oninput="render()"><select class="field" id="sort" onchange="render()"><option value="popular">Rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div>
+<h2>Kategori</h2><div class="chips" id="cats"></div><div class="head" id="catalog"><h2>Temukan Buku</h2><button class="btn" onclick="page('sell')">＋ Jual Buku</button></div><div class="grid" id="books"></div></section>
+<section id="sell" class="hidden"><div class="panel"><h2>Jual Buku</h2><p class="muted">Masukkan informasi buku yang ingin kamu jual.</p><form id="sellForm" class="form"><label class="full">Judul buku<input class="field" id="title" required maxlength="70"></label><label>Penulis<input class="field" id="author" required maxlength="50"></label><label>Kategori<select class="field" id="category"><option>Novel</option><option>Pelajaran</option><option>Komik</option><option>Pengetahuan</option><option>Agama</option></select></label><label>Kondisi<select class="field" id="condition"><option>Baru</option><option>Bekas - seperti baru</option><option>Bekas - baik</option><option>Bekas - cukup</option></select></label><label>Harga (Rp)<input class="field" id="price" type="number" min="1000" required></label><label>Ikon buku<input class="field" id="emoji" maxlength="4" value="📖"></label><button class="btn primary full" type="submit">Pasang Buku</button></form><p class="muted">Demo: buku yang ditambahkan tersimpan di browser perangkat ini, belum tampil ke pengguna lain.</p></div></section>
+<section id="cart" class="hidden"><div class="panel"><h2>Keranjang Belanja</h2><div id="items"></div><div class="total"><span>Total</span><span id="sum">Rp0</span></div><button class="btn primary" onclick="checkout()">Checkout (Simulasi)</button><p class="muted">Tidak ada pembayaran sungguhan dalam versi demo.</p></div></section>
+</main><footer class="footer">© 2026 BukuKita · Temukan, baca, dan bagikan cerita.</footer>
 <script>
 const seed=[
-{id:1,name:"Kaos Polos",price:50000,cat:"Fashion",icon:"👕"},
-{id:2,name:"Sepatu Sneakers",price:150000,cat:"Fashion",icon:"👟"},
-{id:3,name:"Headphone",price:85000,cat:"Elektronik",icon:"🎧"},
-{id:4,name:"Smartphone",price:1500000,cat:"Elektronik",icon:"📱"},
-{id:5,name:"Roti Coklat",price:12000,cat:"Makanan",icon:"🍞"},
-{id:6,name:"Botol Minum",price:35000,cat:"Rumah",icon:"🧴"},
-{id:7,name:"Tas Kanvas",price:65000,cat:"Fashion",icon:"👜"},
-{id:8,name:"Lampu Meja",price:79000,cat:"Rumah",icon:"💡"},
-{id:9,name:"Kemeja Pria",price:95000,cat:"Fashion",icon:"👔"},
-{id:10,name:"Celana Jeans",price:135000,cat:"Fashion",icon:"👖"},
-{id:11,name:"Jaket Hoodie",price:125000,cat:"Fashion",icon:"🧥"},
-{id:12,name:"Dress Wanita",price:145000,cat:"Fashion",icon:"👗"},
-{id:13,name:"Sandal Casual",price:45000,cat:"Fashion",icon:"🩴"},
-{id:14,name:"Topi Baseball",price:30000,cat:"Fashion",icon:"🧢"},
-{id:15,name:"Dompet Kulit",price:55000,cat:"Fashion",icon:"👛"},
-{id:16,name:"Jam Tangan",price:175000,cat:"Fashion",icon:"⌚"},
-{id:17,name:"Kerudung Segi Empat",price:28000,cat:"Fashion",icon:"🧕"},
-{id:18,name:"Kaos Kaki",price:15000,cat:"Fashion",icon:"🧦"},
-{id:19,name:"Earphone Bluetooth",price:99000,cat:"Elektronik",icon:"🎧"},
-{id:20,name:"Power Bank",price:125000,cat:"Elektronik",icon:"🔋"},
-{id:21,name:"Charger USB",price:45000,cat:"Elektronik",icon:"🔌"},
-{id:22,name:"Kabel Data",price:25000,cat:"Elektronik",icon:"🪢"},
-{id:23,name:"Mouse Wireless",price:65000,cat:"Elektronik",icon:"🖱️"},
-{id:24,name:"Keyboard",price:110000,cat:"Elektronik",icon:"⌨️"},
-{id:25,name:"Speaker Mini",price:95000,cat:"Elektronik",icon:"🔊"},
-{id:26,name:"Kipas USB",price:55000,cat:"Elektronik",icon:"🌀"},
-{id:27,name:"Lampu LED",price:22000,cat:"Elektronik",icon:"💡"},
-{id:28,name:"Kamera Web",price:180000,cat:"Elektronik",icon:"📷"},
-{id:29,name:"Keripik Singkong",price:12000,cat:"Makanan",icon:"🍟"},
-{id:30,name:"Keripik Pisang",price:15000,cat:"Makanan",icon:"🍌"},
-{id:31,name:"Makaroni Pedas",price:10000,cat:"Makanan",icon:"🥨"},
-{id:32,name:"Kue Brownies",price:35000,cat:"Makanan",icon:"🍫"},
-{id:33,name:"Donat Coklat",price:8000,cat:"Makanan",icon:"🍩"},
-{id:34,name:"Roti Tawar",price:14000,cat:"Makanan",icon:"🍞"},
-{id:35,name:"Madu Botol",price:45000,cat:"Makanan",icon:"🍯"},
-{id:36,name:"Sambal Kemasan",price:18000,cat:"Makanan",icon:"🌶️"},
-{id:37,name:"Kopi Bubuk",price:28000,cat:"Makanan",icon:"☕"},
-{id:38,name:"Teh Celup",price:12000,cat:"Makanan",icon:"🍵"},
-{id:39,name:"Susu UHT",price:9000,cat:"Makanan",icon:"🥛"},
-{id:40,name:"Biskuit",price:11000,cat:"Makanan",icon:"🍪"},
-{id:41,name:"Piring Keramik",price:18000,cat:"Rumah",icon:"🍽️"},
-{id:42,name:"Gelas Kaca",price:12000,cat:"Rumah",icon:"🥛"},
-{id:43,name:"Kotak Penyimpanan",price:32000,cat:"Rumah",icon:"🧺"},
-{id:44,name:"Sapu Lantai",price:25000,cat:"Rumah",icon:"🧹"},
-{id:45,name:"Keset Kaki",price:20000,cat:"Rumah",icon:"🧶"},
-{id:46,name:"Bantal Tidur",price:45000,cat:"Rumah",icon:"🛏️"},
-{id:47,name:"Sprei Single",price:85000,cat:"Rumah",icon:"🛌"},
-{id:48,name:"Rak Serbaguna",price:95000,cat:"Rumah",icon:"🗄️"},
-{id:49,name:"Tempat Sampah",price:28000,cat:"Rumah",icon:"🗑️"},
-{id:50,name:"Payung Lipat",price:40000,cat:"Rumah",icon:"☂️"},
-{id:51,name:"Sabun Mandi",price:6000,cat:"Kecantikan",icon:"🧼"},
-{id:52,name:"Sampo",price:18000,cat:"Kecantikan",icon:"🧴"},
-{id:53,name:"Sikat Gigi",price:8000,cat:"Kecantikan",icon:"🪥"},
-{id:54,name:"Handuk",price:35000,cat:"Kecantikan",icon:"🧖"},
-{id:55,name:"Lip Balm",price:22000,cat:"Kecantikan",icon:"💄"},
-{id:56,name:"Sunscreen",price:55000,cat:"Kecantikan",icon:"🧴"},
-{id:57,name:"Tas Sekolah",price:85000,cat:"Sekolah",icon:"🎒"},
-{id:58,name:"Buku Tulis",price:5000,cat:"Sekolah",icon:"📓"},
-{id:59,name:"Pulpen",price:3000,cat:"Sekolah",icon:"🖊️"},
-{id:60,name:"Pensil",price:2500,cat:"Sekolah",icon:"✏️"},
-{id:61,name:"Penghapus",price:2000,cat:"Sekolah",icon:"🧽"},
-{id:62,name:"Tempat Pensil",price:18000,cat:"Sekolah",icon:"🖍️"}
-];
-const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch{return fallback}};
-let products=read("products",seed),cart=read("cart",[]),orders=read("orders",[]),favorites=read("favorites",[]);
-if(products.length<seed.length){const known=new Set(products.map(p=>p.id));products=[...products,...seed.filter(p=>!known.has(p.id))];try{localStorage.setItem("products",JSON.stringify(products))}catch{}}
-const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function save(){try{localStorage.setItem("products",JSON.stringify(products));localStorage.setItem("cart",JSON.stringify(cart));localStorage.setItem("orders",JSON.stringify(orders));localStorage.setItem("favorites",JSON.stringify(favorites))}catch{toast("Penyimpanan perangkat penuh. Coba hapus sebagian data browser.")}}
-function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
-function showPage(name){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));const target=document.getElementById(name==="checkout"?"checkoutPage":name);if(target)target.classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="cart")renderCart();if(name==="orders")renderOrders();if(name==="seller")renderSeller();if(name==="favorites")renderFavorites();window.scrollTo({top:0,behavior:"smooth"})}
-function setCategory(cat){document.getElementById("category").value=cat;renderProducts();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}
-function renderProducts(){const q=document.getElementById("search").value.trim().toLowerCase(),cat=document.getElementById("category").value,sort=document.getElementById("sort").value;let list=products.filter(p=>String(p.name).toLowerCase().includes(q)&&(!cat||p.cat===cat));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-art"><span class="tag">${esc(p.cat)}</span><span>${esc(p.icon||"📦")}</span><button class="fav-btn ${favorites.includes(p.id)?"on":""}" onclick="fav(${Number(p.id)})" aria-label="Simpan favorit">${favorites.includes(p.id)?"♥":"♡"}</button></div><h3 title="${esc(p.name)}">${esc(p.name)}</h3><p class="product-meta">Pilihan PasarKita · Stok tersedia</p><p class="price">${money(p.price)}</p><div class="product-bottom"><button class="btn" onclick="addCart(${Number(p.id)})">＋ Keranjang</button></div></article>`).join("")||'<div class="empty">Produk tidak ditemukan. Coba kata kunci lain.</div>'}
-function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();updateCount();toast("Produk ditambahkan ke keranjang")}
-function updateCount(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+Number(b.qty||0),0)}
-function cartTotal(){return cart.reduce((sum,x)=>{const p=products.find(y=>y.id===x.id);return sum+(p?p.price*x.qty:0)},0)}
-function renderCart(){const list=document.getElementById("cartList");list.innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);if(!p)return"";return `<div class="rowline"><div class="item-info"><span class="item-emoji">${esc(p.icon)}</span><div><strong>${esc(p.name)}</strong><span class="muted">${money(p.price)} per item</span></div></div><div class="qty"><button onclick="quantity(${Number(p.id)},-1)" aria-label="Kurangi">−</button><strong>${Number(x.qty)}</strong><button onclick="quantity(${Number(p.id)},1)" aria-label="Tambah">+</button><button class="btn btn-light" onclick="removeItem(${Number(p.id)})">Hapus</button></div></div>`}).join("")||'<div class="empty">🛒<br>Keranjangmu masih kosong.<br><br><button class="btn" onclick="showPage(\'home\')">Mulai belanja</button></div>';document.getElementById("subtotal").textContent=money(cartTotal())}
-function quantity(id,n){const x=cart.find(v=>v.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(v=>v.id!==id);save();renderCart();updateCount()}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart();updateCount()}
-function checkout(){if(!cart.length){toast("Keranjang masih kosong");return}document.getElementById("checkoutTotal").textContent=money(cartTotal());showPage("checkout")}
-function buy(event){event.preventDefault();if(!cart.length){toast("Keranjang masih kosong");showPage("home");return}orders.unshift({id:Date.now(),buyer:document.getElementById("buyer").value.trim(),phone:document.getElementById("phone").value.trim(),address:document.getElementById("address").value.trim(),payment:document.getElementById("payment").value,total:cartTotal(),items:cart.map(x=>({...x})),date:new Date().toLocaleString("id-ID")});cart=[];save();updateCount();document.getElementById("orderForm").reset();toast("Pesanan demo berhasil dibuat");showPage("orders")}
-function renderOrders(){const el=document.getElementById("orderList");el.innerHTML=orders.map(o=>'<div class="panel"><div class="rowline"><strong>Pesanan #'+esc(o.id)+'</strong><span class="status">Demo</span></div><p class="muted">'+esc(o.date||"")+' · '+esc(o.buyer||"")+'</p><p>'+esc(o.address||"")+'</p><strong>'+money(o.total)+'</strong></div>').join("")||'<div class="empty">Belum ada pesanan.</div>'}
-function renderSeller(){const el=document.getElementById("sellerList");el.innerHTML=products.map(p=>'<div class="rowline"><div class="item-info"><span class="item-emoji">'+esc(p.icon||"📦")+'</span><div><strong>'+esc(p.name)+'</strong><span class="muted">'+esc(p.cat)+' · '+money(p.price)+'</span></div></div><button class="btn btn-light" onclick="removeProduct('+Number(p.id)+')">Hapus</button></div>').join("")}
-function addProduct(event){event.preventDefault();const name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value),cat=document.getElementById("newCategory").value,icon=document.getElementById("newIcon").value.trim()||"📦";if(!name||!Number.isFinite(price)||price<=0){toast("Periksa nama dan harga produk");return}products.unshift({id:Date.now(),name,price,cat,icon});save();event.target.reset();document.getElementById("newIcon").value="📦";renderSeller();renderProducts();toast("Produk berhasil ditambahkan")}
-function removeProduct(id){products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);save();renderSeller();renderProducts();updateCount();toast("Produk dihapus")}
-function fav(id){if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);else favorites.push(id);save();renderProducts();renderFavorites()}
-function renderFavorites(){const el=document.getElementById("favoriteList");el.innerHTML=products.filter(p=>favorites.includes(p.id)).map(p=>'<article class="product"><div class="product-art"><span>'+esc(p.icon||"📦")+'</span></div><h3>'+esc(p.name)+'</h3><p class="price">'+money(p.price)+'</p><div class="product-bottom"><button class="btn" onclick="addCart('+Number(p.id)+')">＋ Keranjang</button></div></article>').join("")||'<div class="empty">Belum ada produk favorit.</div>'}
-function init(){renderProducts();updateCount()}
-document.addEventListener("DOMContentLoaded",init);
-</script>
-</body>
-</html>
+{id:1,title:"Laskar Pelangi",author:"Andrea Hirata",category:"Novel",condition:"Bekas - baik",price:45000,emoji:"🌈"},
+{id:2,title:"Bumi",author:"Tere Liye",category:"Novel",condition:"Bekas - seperti baru",price:52000,emoji:"🌍"},
+{id:3,title:"Laut Bercerita",author:"Leila S. Chudori",category:"Novel",condition:"Baru",price:78000,emoji:"🌊"},
+{id:4,title:"Matematika SMA",author:"Tim Edukasi",category:"Pelajaran",condition:"Bekas - baik",price:35000,emoji:"📐"},
+{id:5,title:"Dunia Sains",author:"A. Pratama",category:"Pengetahuan",condition:"Baru",price:62000,emoji:"🔬"},
+{id:6,title:"Komik Petualangan",author:"R. Wijaya",category:"Komik",condition:"Bekas - seperti baru",price:28000,emoji:"🦸"},
+{id:7,title:"Sejarah Indonesia",author:"M. Yamin",category:"Pelajaran",condition:"Bekas - cukup",price:40000,emoji:"🏛️"},
+{id:8,title:"Kisah Teladan",author:"A. Hakim",category:"Agama",condition:"Baru",price:55000,emoji:"🌙"}];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let books=get("bukukita_books",seed),cart=get("bukukita_cart",[]),cat="Semua";
+const save=()=>{localStorage.setItem("bukukita_books",JSON.stringify(books));localStorage.setItem("bukukita_cart",JSON.stringify(cart))};
+const rupiah=n=>"Rp"+Number(n).toLocaleString("id-ID");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function page(p){["home","sell","cart"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==p));if(p==="cart")renderCart();window.scrollTo(0,0)}
+function render(){const cats=["Semua",...new Set(books.map(b=>b.category))];document.getElementById("cats").innerHTML=cats.map(c=>'<button class="'+(cat===c?"active":"")+'" onclick="cat=\''+safe(c)+'\';render()">'+safe(c)+'</button>').join("");let a=books.filter(b=>(cat==="Semua"||b.category===cat)&&(b.title+" "+b.author).toLowerCase().includes(document.getElementById("q").value.toLowerCase()));const s=document.getElementById("sort").value;if(s==="low")a.sort((x,y)=>x.price-y.price);if(s==="high")a.sort((x,y)=>y.price-x.price);document.getElementById("books").innerHTML=a.length?a.map(b=>'<article class="book"><div class="cover">'+safe(b.emoji)+'</div><div class="body"><span class="tag">'+safe(b.category)+' · '+safe(b.condition)+'</span><h3>'+safe(b.title)+'</h3><div class="muted">'+safe(b.author)+'</div><div class="price">'+rupiah(b.price)+'</div><div class="actions"><button class="btn primary" onclick="add('+Number(b.id)+')">＋ Keranjang</button></div></div></article>').join(""):'<div class="empty">Buku tidak ditemukan.</div>';document.getElementById("count").textContent=cart.reduce((n,x)=>n+x.qty,0)}
+function add(id){let x=cart.find(b=>b.id===id);if(x)x.qty++;else{let b=books.find(b=>b.id===id);if(b)cart.push({...b,qty:1})}save();render();alert("Buku ditambahkan ke keranjang")}
+function renderCart(){document.getElementById("items").innerHTML=cart.length?cart.map(b=>'<div class="cartrow"><span>'+safe(b.emoji)+'</span><span><b>'+safe(b.title)+'</b><br><small>'+rupiah(b.price)+' × '+b.qty+'</small></span><button class="btn" onclick="removeItem('+b.id+')">Hapus</button></div>').join(""):'<div class="empty">Keranjang masih kosong.</div>';document.getElementById("sum").textContent=rupiah(cart.reduce((n,b)=>n+b.price*b.qty,0))}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart();render()}
+function checkout(){if(!cart.length){alert("Keranjang masih kosong");return}alert("Checkout simulasi berhasil dicoba. Pembayaran belum aktif.");}
+document.getElementById("sellForm").addEventListener("submit",e=>{e.preventDefault();books.unshift({id:Date.now(),title:title.value.trim(),author:author.value.trim(),category:category.value,condition:condition.value,price:Number(price.value),emoji:emoji.value.trim()||"📖"});save();e.target.reset();emoji.value="📖";cat="Semua";render();page("home");alert("Buku berhasil ditambahkan di perangkat ini")});
+render();
+</script></body></html>
