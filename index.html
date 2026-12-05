@@ -44,7 +44,7 @@
   <button class="category" onclick="setCategory('Makanan')"><span>🍞</span>Makanan</button>
   <button class="category" onclick="setCategory('Rumah')"><span>🏡</span>Rumah</button>
  </div>
- <div class="section-head" id="catalog"><div><h2>Produk pilihan</h2><p>Temukan produk menarik untuk kebutuhanmu</p></div><div class="toolbar"><select id="category" onchange="renderProducts()" aria-label="Filter kategori"><option value="">Semua kategori</option><option>Fashion</option><option>Elektronik</option><option>Makanan</option><option>Rumah</option></select><select id="sort" onchange="renderProducts()" aria-label="Urutkan produk"><option value="default">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div></div>
+ <div class="section-head" id="catalog"><div><h2>Produk pilihan</h2><p>Temukan produk menarik untuk kebutuhanmu</p></div><div class="toolbar"><select id="category" onchange="renderProducts()" aria-label="Filter kategori"><option value="">Semua kategori</option><option>Fashion</option><option>Elektronik</option><option>Makanan</option><option>Rumah</option><option>Kecantikan</option><option>Sekolah</option></select><select id="sort" onchange="renderProducts()" aria-label="Urutkan produk"><option value="default">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div></div>
  <div class="products" id="products"></div>
 </section>
 <section id="cart" class="hidden"><div class="section-head"><div><h2>Keranjang belanja</h2><p>Periksa produk sebelum checkout</p></div><button class="btn btn-light" onclick="showPage('home')">← Lanjut belanja</button></div><div class="panel" id="cartList"></div><div class="panel summary"><p class="muted">Subtotal</p><div class="total" id="subtotal">Rp0</div><p class="muted">Biaya pengiriman belum termasuk (demo).</p><button class="btn" style="width:100%" onclick="checkout()">Lanjut ke Checkout →</button></div></section>
@@ -64,10 +64,65 @@ const seed=[
 {id:5,name:"Roti Coklat",price:12000,cat:"Makanan",icon:"🍞"},
 {id:6,name:"Botol Minum",price:35000,cat:"Rumah",icon:"🧴"},
 {id:7,name:"Tas Kanvas",price:65000,cat:"Fashion",icon:"👜"},
-{id:8,name:"Lampu Meja",price:79000,cat:"Rumah",icon:"💡"}
+{id:8,name:"Lampu Meja",price:79000,cat:"Rumah",icon:"💡"},
+{id:9,name:"Kemeja Pria",price:95000,cat:"Fashion",icon:"👔"},
+{id:10,name:"Celana Jeans",price:135000,cat:"Fashion",icon:"👖"},
+{id:11,name:"Jaket Hoodie",price:125000,cat:"Fashion",icon:"🧥"},
+{id:12,name:"Dress Wanita",price:145000,cat:"Fashion",icon:"👗"},
+{id:13,name:"Sandal Casual",price:45000,cat:"Fashion",icon:"🩴"},
+{id:14,name:"Topi Baseball",price:30000,cat:"Fashion",icon:"🧢"},
+{id:15,name:"Dompet Kulit",price:55000,cat:"Fashion",icon:"👛"},
+{id:16,name:"Jam Tangan",price:175000,cat:"Fashion",icon:"⌚"},
+{id:17,name:"Kerudung Segi Empat",price:28000,cat:"Fashion",icon:"🧕"},
+{id:18,name:"Kaos Kaki",price:15000,cat:"Fashion",icon:"🧦"},
+{id:19,name:"Earphone Bluetooth",price:99000,cat:"Elektronik",icon:"🎧"},
+{id:20,name:"Power Bank",price:125000,cat:"Elektronik",icon:"🔋"},
+{id:21,name:"Charger USB",price:45000,cat:"Elektronik",icon:"🔌"},
+{id:22,name:"Kabel Data",price:25000,cat:"Elektronik",icon:"🪢"},
+{id:23,name:"Mouse Wireless",price:65000,cat:"Elektronik",icon:"🖱️"},
+{id:24,name:"Keyboard",price:110000,cat:"Elektronik",icon:"⌨️"},
+{id:25,name:"Speaker Mini",price:95000,cat:"Elektronik",icon:"🔊"},
+{id:26,name:"Kipas USB",price:55000,cat:"Elektronik",icon:"🌀"},
+{id:27,name:"Lampu LED",price:22000,cat:"Elektronik",icon:"💡"},
+{id:28,name:"Kamera Web",price:180000,cat:"Elektronik",icon:"📷"},
+{id:29,name:"Keripik Singkong",price:12000,cat:"Makanan",icon:"🍟"},
+{id:30,name:"Keripik Pisang",price:15000,cat:"Makanan",icon:"🍌"},
+{id:31,name:"Makaroni Pedas",price:10000,cat:"Makanan",icon:"🥨"},
+{id:32,name:"Kue Brownies",price:35000,cat:"Makanan",icon:"🍫"},
+{id:33,name:"Donat Coklat",price:8000,cat:"Makanan",icon:"🍩"},
+{id:34,name:"Roti Tawar",price:14000,cat:"Makanan",icon:"🍞"},
+{id:35,name:"Madu Botol",price:45000,cat:"Makanan",icon:"🍯"},
+{id:36,name:"Sambal Kemasan",price:18000,cat:"Makanan",icon:"🌶️"},
+{id:37,name:"Kopi Bubuk",price:28000,cat:"Makanan",icon:"☕"},
+{id:38,name:"Teh Celup",price:12000,cat:"Makanan",icon:"🍵"},
+{id:39,name:"Susu UHT",price:9000,cat:"Makanan",icon:"🥛"},
+{id:40,name:"Biskuit",price:11000,cat:"Makanan",icon:"🍪"},
+{id:41,name:"Piring Keramik",price:18000,cat:"Rumah",icon:"🍽️"},
+{id:42,name:"Gelas Kaca",price:12000,cat:"Rumah",icon:"🥛"},
+{id:43,name:"Kotak Penyimpanan",price:32000,cat:"Rumah",icon:"🧺"},
+{id:44,name:"Sapu Lantai",price:25000,cat:"Rumah",icon:"🧹"},
+{id:45,name:"Keset Kaki",price:20000,cat:"Rumah",icon:"🧶"},
+{id:46,name:"Bantal Tidur",price:45000,cat:"Rumah",icon:"🛏️"},
+{id:47,name:"Sprei Single",price:85000,cat:"Rumah",icon:"🛌"},
+{id:48,name:"Rak Serbaguna",price:95000,cat:"Rumah",icon:"🗄️"},
+{id:49,name:"Tempat Sampah",price:28000,cat:"Rumah",icon:"🗑️"},
+{id:50,name:"Payung Lipat",price:40000,cat:"Rumah",icon:"☂️"},
+{id:51,name:"Sabun Mandi",price:6000,cat:"Kecantikan",icon:"🧼"},
+{id:52,name:"Sampo",price:18000,cat:"Kecantikan",icon:"🧴"},
+{id:53,name:"Sikat Gigi",price:8000,cat:"Kecantikan",icon:"🪥"},
+{id:54,name:"Handuk",price:35000,cat:"Kecantikan",icon:"🧖"},
+{id:55,name:"Lip Balm",price:22000,cat:"Kecantikan",icon:"💄"},
+{id:56,name:"Sunscreen",price:55000,cat:"Kecantikan",icon:"🧴"},
+{id:57,name:"Tas Sekolah",price:85000,cat:"Sekolah",icon:"🎒"},
+{id:58,name:"Buku Tulis",price:5000,cat:"Sekolah",icon:"📓"},
+{id:59,name:"Pulpen",price:3000,cat:"Sekolah",icon:"🖊️"},
+{id:60,name:"Pensil",price:2500,cat:"Sekolah",icon:"✏️"},
+{id:61,name:"Penghapus",price:2000,cat:"Sekolah",icon:"🧽"},
+{id:62,name:"Tempat Pensil",price:18000,cat:"Sekolah",icon:"🖍️"}
 ];
 const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch{return fallback}};
 let products=read("products",seed),cart=read("cart",[]),orders=read("orders",[]),favorites=read("favorites",[]);
+if(products.length<seed.length){const known=new Set(products.map(p=>p.id));products=[...products,...seed.filter(p=>!known.has(p.id))];try{localStorage.setItem("products",JSON.stringify(products))}catch{}}
 const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){try{localStorage.setItem("products",JSON.stringify(products));localStorage.setItem("cart",JSON.stringify(cart));localStorage.setItem("orders",JSON.stringify(orders));localStorage.setItem("favorites",JSON.stringify(favorites))}catch{toast("Penyimpanan perangkat penuh. Coba hapus sebagian data browser.")}}
